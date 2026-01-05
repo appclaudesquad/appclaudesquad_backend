@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App Cloud Squad - AI Infrastructure Command Center Design System
+   Deep space dark mode with neon accents and glassmorphism effects
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Force Deep Space Dark Mode by default */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    /* Sleek Dark Cards */
+    --card: 230 20% 3%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 230 20% 3%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Gold Primary - High Contrast */
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Deep Blue Secondary */
+    --secondary: 220 90% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 10% 10%;
+    --muted-foreground: 215 10% 60%;
+
+    /* Blue Accent */
+    --accent: 220 90% 60%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 70% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 20% 10%;
+    --input: 230 20% 10%;
+    --ring: 45 100% 50%;
+    --radius: 0.5rem;
+
+    /* Sidebar - Pure Black with subtle borders */
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 215 10% 70%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 230 20% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 45 100% 50%;
+  }
+
+  .dark {
+    /* Pitch Black / Deep Space Theme */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    /* Sleek Dark Cards */
+    --card: 230 20% 3%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 230 20% 3%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Gold Primary - High Contrast */
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Deep Blue Secondary */
+    --secondary: 220 90% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 10% 10%;
+    --muted-foreground: 215 10% 60%;
+
+    /* Blue Accent */
+    --accent: 220 90% 60%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 70% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 20% 10%;
+    --input: 230 20% 10%;
+    --ring: 45 100% 50%;
+
+    /* Sidebar - Pure Black with subtle borders */
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 215 10% 70%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 230 20% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 45 100% 50%;
+  }
+
+  /* Custom neon colors */
+  :root {
+    --neon-cyan: 45 100% 50%;
+    --neon-magenta: 220 90% 60%;
+    --neon-blue: 210 100% 60%;
+    --neon-purple: 270 100% 60%;
+    --glass-bg: 230 25% 10%;
+    --glass-border: 230 20% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Force dark mode for this app */
+  html {
+    @apply dark;
+  }
+}
+
+@layer utilities {
+
+  /* Glassmorphism effect */
+  .glass {
+    @apply bg-black/60 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-black/90 backdrop-blur-2xl border border-white/10;
+  }
+
+  /* Neon glow effects */
+  .glow-cyan {
+    box-shadow: 0 0 20px hsl(45 100% 50% / 0.3),
+      0 0 40px hsl(45 100% 50% / 0.2),
+      0 0 60px hsl(45 100% 50% / 0.1);
+  }
+
+  .glow-magenta {
+    box-shadow: 0 0 20px hsl(220 90% 60% / 0.3),
+      0 0 40px hsl(220 90% 60% / 0.2),
+      0 0 60px hsl(220 90% 60% / 0.1);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px hsl(210 100% 60% / 0.3),
+      0 0 40px hsl(210 100% 60% / 0.2),
+      0 0 60px hsl(210 100% 60% / 0.1);
+  }
+
+  /* Text glow */
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(45 100% 50% / 0.5),
+      0 0 20px hsl(45 100% 50% / 0.3);
+  }
+
+  .text-glow-magenta {
+    text-shadow: 0 0 10px hsl(220 90% 60% / 0.5),
+      0 0 20px hsl(220 90% 60% / 0.3);
+  }
+
+  /* Gradient backgrounds */
+  .gradient-radial {
+    background: radial-gradient(ellipse at center, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 70%);
+  }
+
+  .gradient-conic {
+    background: conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops));
+  }
+
+  /* Neural constellation background animation */
+  .neural-bg {
+    background-image:
+      radial-gradient(circle at 20% 80%, hsl(45 100% 50% / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(220 90% 60% / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsl(270 100% 60% / 0.02) 0%, transparent 30%);
+  }
+
+  /* Animated gradient border */
+  .border-gradient {
+    position: relative;
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(135deg, hsl(45 100% 50%), hsl(220 90% 60%)) border-box;
+    border: 1px solid transparent;
+  }
+
+  /* Pulse animation for data points */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 1;
+      filter: brightness(1);
+    }
+
+    50% {
+      opacity: 0.8;
+      filter: brightness(1.2);
+    }
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Rotate animation for globe */
+  .rotate-slow {
+    animation: rotate-slow 30s linear infinite;
+  }
+
+  @keyframes rotate-slow {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Data arc animation */
+  .animate-arc {
+    animation: arc-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes arc-pulse {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      stroke-dashoffset: 0;
+    }
+
+    50% {
+      opacity: 1;
+      stroke-dashoffset: 50;
+    }
+  }
+
+  /* Shimmer effect for loading */
+  .shimmer {
+    background: linear-gradient(90deg,
+        hsl(var(--card)) 0%,
+        hsl(var(--muted)) 50%,
+        hsl(var(--card)) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Odometer style number animation */
+  .odometer {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+/* Custom scrollbar for dark theme */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(230 25% 8%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(230 20% 25%);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(45 100% 50% / 0.5);
+  }
+}
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  @keyframes rotate-globe {
+    0% {
+      transform: rotateX(var(--tw-rotate-x)) rotateY(0deg);
+    }
+
+    100% {
+      transform: rotateX(var(--tw-rotate-x)) rotateY(360deg);
+    }
+  }
+}
